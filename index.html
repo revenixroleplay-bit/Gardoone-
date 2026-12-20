@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#bd9138"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><title>معمارزاده | Memarzade</title>
+<style>
+:root{--bg:#11100d;--panel:#1d1a14;--panel2:#292319;--text:#fff8e9;--muted:#b9ad96;--accent:#e2b64d;--accent2:#ffe5a0;--line:#584522;--shadow:0 20px 60px #0009}
+body[data-theme=green]{--bg:#0c1711;--panel:#14251b;--panel2:#1b3325;--accent:#55b77c;--accent2:#b8f0c9;--line:#315b40}
+body[data-theme=red]{--bg:#190e0e;--panel:#291515;--panel2:#381d1d;--accent:#e35c58;--accent2:#ffc0a9;--line:#633331}
+body[data-theme=blue]{--bg:#0c1420;--panel:#142235;--panel2:#1b3049;--accent:#5da9ed;--accent2:#c2e3ff;--line:#315476}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,color-mix(in srgb,var(--accent) 24%,transparent),transparent 48%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;transition:.2s}
+button,input{font:inherit}button{cursor:pointer;transition:filter .18s ease,transform .18s ease,border-color .18s ease}button:hover:not(:disabled){filter:brightness(1.12)}button:active:not(:disabled){transform:translateY(1px)}button:focus-visible,input:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}button:disabled{opacity:.45;cursor:not-allowed}
+.wrap{width:min(1100px,94%);margin:auto;padding:22px 0 45px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,var(--accent2),var(--accent));display:grid;place-items:center;color:#241a08;font-size:23px;box-shadow:0 5px 22px color-mix(in srgb,var(--accent) 35%,transparent)}
+.brand-kicker{font-size:12px;font-weight:bold;color:var(--accent2);margin-bottom:3px}h1{font-size:clamp(19px,4vw,27px);margin:0;background:linear-gradient(110deg,#fff8d8 8%,#d6a83e 28%,#fff 44%,#b98522 58%,#fff4c4 74%,#d6a83e 92%);background-size:240% auto;background-clip:text;-webkit-background-clip:text;color:transparent;animation:brandShine 4.5s linear infinite;filter:drop-shadow(0 0 7px #d6a83e66)}@keyframes brandShine{to{background-position:240% center}}.contact-id{display:inline-block;margin:3px 0 0;padding:10px 16px;border:1px solid #d8ad42;border-radius:12px;background:linear-gradient(120deg,#171717,#30230d);color:#ffe7a0;font-size:18px;font-weight:900;letter-spacing:1px;box-shadow:0 0 18px #d8ad4244;text-shadow:0 0 10px #d8ad4288;user-select:text}.brand small{display:block;color:var(--muted);font-size:10px;margin-top:4px;direction:ltr;text-align:right}
+.btn,.primary,.mode-btn,.tiny{border-radius:11px;padding:10px 14px;border:1px solid var(--line);background:var(--panel);color:var(--text)}
+.primary{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#241a08;border:0;font-weight:bold;box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 25%,transparent)}
+.mode-switch{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:6px;background:#0003;border:1px solid var(--line);border-radius:15px;max-width:500px;margin:0 auto 18px}
+.mode-btn{border:0;background:transparent;color:var(--muted);font-weight:bold}.mode-btn.active{background:var(--accent);color:#241a08}
+.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.8fr);gap:18px;align-items:start}
+.panel{background:linear-gradient(145deg,var(--panel),color-mix(in srgb,var(--panel) 88%,#000));border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.machine-panel{text-align:center;overflow:hidden;position:relative}.machine-panel:before{content:"";position:absolute;inset:-130px 20% auto;width:300px;height:300px;background:var(--accent);filter:blur(110px);opacity:.12}
+.panel-title{font-size:16px;font-weight:bold;margin:0 0 10px;position:relative}
+.hint,.muted{color:var(--muted);font-size:12px;line-height:1.8}
+.machine-wrap{position:relative;width:min(390px,83vw);margin:18px auto 18px;aspect-ratio:1}
+.machine{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:10px solid var(--accent);background:transparent;box-shadow:inset 0 0 0 4px #120e08,inset 0 0 0 7px var(--accent2),0 0 0 5px color-mix(in srgb,var(--accent) 35%,#17120b),0 18px 38px #000a;transition:transform 5s cubic-bezier(.12,.72,.12,1);will-change:transform}
+ .machine:before{content:"";position:absolute;inset:5px;border-radius:50%;border:3px double #ffffffaa;z-index:4;pointer-events:none}
+.machine:after{content:"";position:absolute;left:50%;top:50%;width:15%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--accent2) 28%,#6c4b15 72%);border:3px solid #fff9;box-shadow:0 3px 12px #000b;z-index:5;pointer-events:none}
+#wheelCanvas{display:block;width:100%;height:100%;border-radius:50%}
+.machine{border:11px solid #c99b35;box-shadow:inset 0 0 0 3px #fff0b8,inset 0 0 0 7px #6b4a13,0 0 0 3px #f3d77c,0 0 0 8px #5b4118,0 0 28px #e0b64b88,0 22px 48px #000c;background:#080706}
+.machine:before{inset:5px;border:2px solid #f9e6a5;box-shadow:inset 0 0 18px #0008,0 0 14px #f1ce72aa}
+.machine:after{width:17%;background:radial-gradient(circle at 32% 25%,#fff,#f4d77c 24%,#b17a20 55%,#201707 82%);border:4px solid #f9e6a5;box-shadow:0 0 0 4px #3b2a0d,0 0 0 7px #d6ad4f,0 4px 18px #000}
+.pointer{border-left-width:21px;border-right-width:21px;border-top:48px solid #f5d77b;filter:drop-shadow(0 0 7px #e7bd55) drop-shadow(0 5px 5px #000)}
+.machine-base{background:linear-gradient(90deg,#3b2608,#fff0a6 18%,#b77c1b 38%,#fff0a6 54%,#67420d 78%,#e3bd5b);box-shadow:0 0 18px #d7a63d66,0 12px 20px #0009;border:1px solid #f6dc8d}
+.pointer{position:absolute;z-index:15;top:-19px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:19px solid transparent;border-right:19px solid transparent;border-top:43px solid #fff1a8;filter:drop-shadow(0 4px 5px #000c)}
+.pointer:after{content:"";position:absolute;left:-7px;top:-42px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--accent);box-shadow:0 0 12px var(--accent)}
+#ballCanvas{display:none}
+.glass-glint{display:none}
+
+.machine-wrap{perspective:900px}.machine{transform-style:preserve-3d;transition:transform .4s}
+.machine-wrap.mixing .machine{animation:drumSpin .72s linear infinite}
+@keyframes drumSpin{to{transform:rotate(360deg)}}
+.top-port{position:absolute;z-index:9;top:-5px;left:50%;transform:translateX(-50%);width:76px;height:32px;border-radius:0 0 22px 22px;background:linear-gradient(#17120b,#050403);border:4px solid var(--accent);border-top:0;box-shadow:0 5px 10px #000b;pointer-events:none}
+.top-lid{position:absolute;z-index:10;top:-7px;left:50%;width:86px;height:19px;transform:translateX(-50%);transform-origin:50% 0;border:3px solid var(--accent);border-radius:5px 5px 12px 12px;background:linear-gradient(var(--accent2),#76531d);box-shadow:0 4px 8px #0009;transition:transform .35s}
+.machine-wrap.closed .top-lid{transform:translateX(-50%) rotateX(105deg)}
+.bottom-hatch{position:absolute;z-index:8;bottom:-4px;left:50%;width:94px;height:24px;transform:translateX(-50%);border:3px solid var(--accent);border-radius:5px 5px 14px 14px;background:linear-gradient(#d4b46b,#674718);box-shadow:0 5px 10px #0009;transition:transform .35s}
+.machine-wrap.hatch-open .bottom-hatch{transform:translate(-50%,24px) rotateX(75deg)}
+.drop-ball,.release-ball{position:absolute;z-index:20;left:50%;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:white;font-size:8px;font-weight:bold;text-shadow:0 1px 3px #000;border:2px solid #fff9;box-shadow:inset -6px -7px 10px #0007,0 5px 12px #0009;pointer-events:none;overflow:hidden}
+.drop-ball{top:-22px;transform:translateX(-50%);animation:dropInto .72s cubic-bezier(.45,.02,.7,.5) forwards}
+@keyframes dropInto{0%{top:-22px;transform:translateX(-50%) scale(.75)}35%{top:4%;transform:translateX(-50%)}100%{top:16%;transform:translate(-50%,-50%) scale(.7);opacity:0}}
+.release-ball{top:16%;transform:translateX(-50%);animation:releaseDrop .7s ease-in forwards}
+@keyframes releaseDrop{to{top:112%;transform:translateX(-50%) scale(.72);opacity:0}}
+
+.machine-base{width:140px;height:34px;margin:-18px auto 18px;border-radius:8px 8px 18px 18px;background:linear-gradient(90deg,#533b16,var(--accent2),#6c4b15);box-shadow:0 12px 18px #0007}
+.input-row{display:flex;gap:8px;margin:12px 0}.name-input{min-width:0;flex:1;background:#0c0b09;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:13px;outline:none}.name-input:focus{border-color:var(--accent)}
+.spin-btn{font-size:16px;padding:14px 26px;min-width:190px;margin:4px auto}
+.side{display:grid;gap:16px}.field-label{font-size:12px;color:var(--muted);display:block;margin:12px 0 7px}
+.member-list,.simple-list{display:grid;gap:7px;max-height:330px;overflow:auto}
+.member{display:flex;align-items:center;gap:8px;background:var(--panel2);padding:8px 9px;border-radius:11px}.dot{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:inset -2px -2px 4px #0005}.member-name{flex:1;min-width:0;overflow-wrap:anywhere;font-size:13px;text-align:start}.tiny{font-size:11px;padding:6px 8px;background:#ffffff10;border-color:#ffffff18}.tiny.delete{color:#ffaaa5}
+.stats{display:flex;gap:8px;margin-top:12px}.stat{flex:1;background:#0002;border:1px solid #ffffff12;border-radius:11px;padding:9px;text-align:center}.stat b{display:block;color:var(--accent2);font-size:19px}.stat span{font-size:10px;color:var(--muted)}
+.countline{display:flex;justify-content:space-between;align-items:center;margin:8px 0}.countline strong{color:var(--accent2);font-size:19px}.range{width:100%;accent-color:var(--accent)}
+.person-tag{padding:8px 10px;background:#0002;border:1px solid #ffffff12;border-radius:9px;font-size:12px;display:flex;justify-content:space-between;gap:8px}
+.notice{display:none}.alert-overlay{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:18px;z-index:100}.alert-overlay.show{display:grid}.alert-card{width:min(440px,100%);background:linear-gradient(145deg,var(--panel),#100e0a);border:1px solid var(--accent);border-radius:20px;padding:22px;text-align:center;box-shadow:0 25px 90px #000c;animation:pop .25s ease-out}.alert-card p{line-height:1.9;margin:12px 0 20px}
+#settingsPanel{display:none;margin-top:18px}.settings-grid{display:grid;gap:14px}.setting{padding-bottom:13px;border-bottom:1px solid #ffffff12}.setting:last-child{border:0;padding:0}.setting-title{font-size:13px;font-weight:bold;margin-bottom:9px}.seg,.theme-row{display:flex;gap:7px;flex-wrap:wrap}.seg button,.theme-choice{padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#0002;color:var(--text);font-size:12px}.seg button.selected,.theme-choice.selected{background:var(--accent);color:#241906;border-color:var(--accent);font-weight:bold}.theme-row{display:grid;grid-template-columns:repeat(4,1fr)}.theme-choice{display:grid;justify-items:center;gap:5px}.swatch{width:22px;height:22px;border-radius:50%;border:2px solid #fff8}
+#toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#2b2110;border:1px solid var(--accent);color:var(--text);padding:12px 18px;border-radius:12px;z-index:60;transition:.25s;box-shadow:var(--shadow);font-size:13px;max-width:90%;text-align:center}#toast.show{opacity:1;transform:translate(-50%,0)}
+.overlay{position:fixed;inset:0;background:#000d;display:none;place-items:center;z-index:50;padding:18px}.overlay.show{display:grid}
+.winner-modal{width:min(540px,100%);text-align:center;background:linear-gradient(145deg,var(--panel),#100e0a);border:1px solid var(--accent);border-radius:24px;padding:28px 20px;box-shadow:0 25px 90px #000c;animation:pop .35s ease-out}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+.winner-ball{width:140px;height:140px;border-radius:50%;margin:10px auto 18px;display:grid;place-items:center;color:white;font-size:19px;font-weight:bold;text-shadow:0 2px 5px #000;box-shadow:inset -15px -18px 25px #0006,inset 10px 10px 18px #ffffff88,0 15px 35px #000a;border:3px solid #ffffff88;padding:12px;overflow-wrap:anywhere}
+.winner-modal h2{font-size:clamp(23px,6vw,34px);color:var(--accent2);margin:10px 0 22px}
+.search-box{width:100%;margin:7px 0 10px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0c0b09;color:var(--text);outline:none}.search-box:focus{border-color:var(--accent)}
+.welcome-overlay{position:fixed;inset:0;background:#050505ed;display:none;place-items:center;padding:18px;z-index:200;overflow:auto}.welcome-overlay.show{display:grid}.welcome-card{width:min(760px,100%);max-height:90vh;overflow:auto;background:linear-gradient(145deg,var(--panel),#100e0a);border:1px solid var(--accent);border-radius:22px;padding:24px;box-shadow:0 25px 90px #000d}.welcome-card h2{color:var(--accent2);margin:0 0 12px;text-align:center}.welcome-card .welcome-intro{text-align:center;line-height:1.9}.welcome-items{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.welcome-item{padding:12px;border:1px solid #ffffff18;background:#0002;border-radius:12px}.welcome-item b{display:block;color:var(--accent2);margin-bottom:5px}.welcome-goodbye{position:fixed;inset:0;z-index:210;display:none;place-items:center;text-align:center;padding:24px;background:radial-gradient(circle,var(--panel2),#050505 75%);font-size:clamp(20px,4vw,30px);font-weight:bold;color:var(--accent2)}.welcome-goodbye.show{display:grid}.wheel-option{display:flex;align-items:center;gap:12px;text-align:right;flex:1;min-width:190px}.wheel-preview{width:76px;height:76px;flex:none;border-radius:50%;border:7px solid var(--accent);background:conic-gradient(#ef5350 0 20%,#ffca28 20% 40%,#66bb6a 40% 60%,#42a5f5 60% 80%,#ab47bc 80%);box-shadow:inset 0 0 0 4px #fff7}.wheel-preview.current{background:conic-gradient(#d8ad42 0 33%,#171717 33% 66%,#f5f1e8 66%)}.wheel-preview.ball{background:radial-gradient(circle at 30% 28%,#fff,#8d8d8d 18%,#242424 55%,#080808);position:relative}.wheel-preview.ball:after{content:'●';color:#e8c45d;position:absolute;bottom:-9px;left:27px;font-size:24px;text-shadow:0 2px 4px #000}.wheel-colorful .machine{border-color:#e74c8b;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 7px #ffcc55,0 0 0 3px #5ed6e8,0 0 0 8px #8b5cf6,0 0 28px #e74c8b88,0 22px 48px #000c}.wheel-colorful .pointer{border-top-color:#ff5e7e}.wheel-balls .machine{border-color:#9aa0a6;border-radius:50%;background:radial-gradient(circle at 35% 25%,#737b84,#20252b 60%,#090b0e);box-shadow:inset 0 0 28px #000,0 0 0 7px #555d66,0 20px 40px #000}.wheel-balls .machine:before{border-color:#b8c2cc}.wheel-balls .machine:after{display:none}.wheel-balls .pointer{display:none}.wheel-balls #wheelCanvas{display:none!important}
+.ball-machine-art{display:none;position:absolute;inset:7%;border-radius:50%;overflow:hidden;align-items:center;justify-content:center;flex-direction:column;gap:9px;color:#f6d88c;text-align:center;background:radial-gradient(circle at 50% 38%,#46515b 0,#202a34 36%,#101820 68%,#080d12 100%);box-shadow:inset 0 0 0 5px #87939c,inset 0 0 0 11px #18232d,inset 0 0 35px #000; z-index:2}
+.ball-machine-art:before,.ball-machine-art:after{content:"";position:absolute;inset:12px;border:2px solid #b9c5cc88;border-radius:50%;box-shadow:0 0 0 7px #d3a84a22, inset 0 0 24px #0009}
+.ball-machine-art:after{inset:27px;border-style:dashed;border-color:#d9b96b66}
+.ball-art-mark{font-size:clamp(46px,10vw,76px);line-height:1;text-shadow:0 0 18px #f2c65d99,0 3px 5px #000;z-index:1}
+.ball-machine-art b{font-size:clamp(13px,3vw,20px);letter-spacing:3px;text-shadow:0 2px 5px #000;z-index:1}
+.ball-machine-art small{font-size:10px;letter-spacing:4px;color:#c5d0d8;z-index:1}
+.ball-machine-art i{font-style:normal;font-size:20px;letter-spacing:5px;color:#e9c46b;z-index:1}
+.wheel-balls .ball-machine-art{display:flex}
+.wheel-balls .machine{border:12px solid #aeb8c2;background:radial-gradient(circle,#283541,#080d12);box-shadow:inset 0 0 0 4px #e4c36c,inset 0 0 0 9px #303b46,0 0 0 5px #59636d,0 0 0 9px #d0a84d,0 18px 42px #000}
+.wheel-balls .machine:before{inset:4px;border:3px solid #e2c16c;box-shadow:inset 0 0 20px #000,0 0 15px #e2c16c88}
+.wheel-balls .top-port{height:38px;width:90px;background:linear-gradient(90deg,#111923,#64717d,#111923);border-color:#d8b45c}
+.wheel-balls .top-lid{background:linear-gradient(#f5d98d,#8c6423);border-color:#f5d98d}
+.wheel-balls .bottom-hatch{height:28px;background:linear-gradient(#e9cf86,#6f5428);border-color:#f3d987}
+.wheel-balls .machine-base{background:linear-gradient(90deg,#202a34,#e6c66f 20%,#66727d 48%,#e6c66f 75%,#202a34);border:2px solid #f1d98e;box-shadow:0 0 22px #e2bd5a66,0 12px 20px #0009}
+.wheel-colorful .machine{border:11px solid #ec5b9a;background:#1c1630;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 7px #ffcc55,0 0 0 3px #5ed6e8,0 0 0 8px #8b5cf6,0 0 28px #e74c8b88,0 22px 48px #000c}
+.wheel-colorful .machine:before{border:3px solid #fff;box-shadow:inset 0 0 0 4px #ffca28,0 0 18px #56e0ff}
+.wheel-colorful .machine:after{background:radial-gradient(circle at 30% 25%,#fff,#ffdf5d 22%,#ff4f9a 48%,#6c42d9 78%);border:4px solid #fff;box-shadow:0 0 0 4px #24d6e9,0 0 0 8px #a94dff,0 4px 18px #000}
+.wheel-colorful .pointer{border-top-color:#ff5e7e;filter:drop-shadow(0 0 7px #ff5e7e) drop-shadow(0 5px 5px #000)}
+.wheel-colorful .pointer:after{background:#fff;border-color:#ffca28;box-shadow:0 0 12px #ff4f9a}
+.wheel-colorful .machine-base{background:linear-gradient(90deg,#e94383,#ffdc54 18%,#27c9d8 38%,#9b55ed 58%,#ffdc54 78%,#e94383);border:2px solid #fff;box-shadow:0 0 22px #e74c8b88,0 12px 20px #0009}
+.wheel-colorful .winner-ball{border-color:#fff;box-shadow:inset -15px -18px 25px #0006,inset 10px 10px 18px #ffffff88,0 0 0 5px #25d7e8,0 0 0 9px #b64cff,0 15px 35px #000a}
+.hidden{display:none!important}footer{text-align:center;color:var(--muted);font-size:10px;margin-top:22px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.wrap{padding-top:14px}.panel{padding:15px}.machine-wrap{width:min(340px,82vw)}header{margin-bottom:14px}}
+@media(max-width:390px){.input-row{flex-direction:column}.input-row button{width:100%}.theme-row{grid-template-columns:repeat(2,1fr)}}
+
+/* Premium wheel selector previews and jeweled pointers */
+.wheel-option{padding:10px 13px;border:1px solid #ffffff20;border-radius:16px;background:linear-gradient(145deg,#252018,#0d0c0a);min-height:100px;transition:.22s;box-shadow:inset 0 1px 0 #ffffff18,0 8px 20px #0005}
+.wheel-option:hover{border-color:var(--accent);transform:translateY(-2px)}
+.wheel-option.selected{border-color:#f4d47b;background:linear-gradient(145deg,#3b2c12,#17120a);box-shadow:0 0 0 1px #e9c66a66,0 0 22px #d8ad4240}
+.wheel-preview{width:78px;height:78px;border:7px solid #c99b35;background:conic-gradient(from -20deg,#171717 0 33%,#f5f1e8 33% 66%,#d8ad42 66%);position:relative;box-shadow:inset 0 0 0 4px #fff5,0 0 0 3px #4a3510,0 5px 15px #0009}
+.wheel-preview:before{content:"";position:absolute;inset:23px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#f1d27b 35%,#714c12 80%);border:2px solid #fff5;box-shadow:0 0 10px #f4d47b}
+.wheel-preview:after{content:"";position:absolute;top:-15px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;border-top:23px solid #f8df91;filter:drop-shadow(0 2px 3px #000)}
+.wheel-preview.current{border-color:#d8ad42;background:conic-gradient(#d8ad42 0 33%,#171717 33% 66%,#f5f1e8 66%)}
+.wheel-preview:not(.current):not(.ball){border-color:#ff65ad;background:conic-gradient(#ff3d91 0 20%,#743cff 20% 40%,#16c9e8 40% 60%,#ffb52e 60% 80%,#9b42ff 80%);box-shadow:inset 0 0 0 4px #fff8,0 0 0 3px #32d9ed,0 0 18px #bd42ff99}
+.wheel-preview:not(.current):not(.ball):before{background:radial-gradient(circle at 30% 25%,#fff,#ffe66d 25%,#ff4d9b 55%,#5c35d5 85%);box-shadow:0 0 12px #ff54b7}
+.wheel-preview:not(.current):not(.ball):after{border-top-color:#ff5e9e;filter:drop-shadow(0 0 5px #ff5e9e)}
+.wheel-preview.ball{border:7px solid #aeb8c2;background:radial-gradient(circle at 30% 25%,#8c9aa6,#273440 58%,#090e14);box-shadow:inset 0 0 0 4px #e5c76e,0 0 0 3px #58636c,0 0 15px #8da4b4}
+.wheel-preview.ball:before{inset:18px;background:radial-gradient(circle at 30% 25%,#fff,#e7a92f 28%,#bd3d26 65%,#40151a);border:2px solid #fff9}
+.wheel-preview.ball:after{content:"";top:auto;bottom:-13px;width:32px;height:8px;border:0;border-radius:8px;background:linear-gradient(90deg,#273440,#e6c66f,#273440);filter:drop-shadow(0 2px 2px #000)}
+/* Ornate pointer: layered jewel, metallic rim and glowing tip */
+.pointer{top:-24px;width:42px;height:62px;border:0;transform:translateX(-50%);background:linear-gradient(90deg,#6b4512,#fff0a6 25%,#d6a83e 52%,#fff4c4 76%,#70480e);clip-path:polygon(0 0,100% 0,100% 54%,50% 100%,0 54%);filter:drop-shadow(0 5px 5px #000d) drop-shadow(0 0 8px #e8bf5c);z-index:18}
+.pointer:before{content:"";position:absolute;inset:4px 5px 8px;background:linear-gradient(90deg,#8a5b19,#fff4bf 35%,#d5a33b 70%,#fff0a0);clip-path:polygon(0 0,100% 0,100% 54%,50% 100%,0 54%)}
+.pointer:after{content:"✦";position:absolute;left:50%;top:7px;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:#fff8d5;background:radial-gradient(circle at 30% 25%,#fff,#d9a83c 60%,#69430e);border:2px solid #fff1b8;font-size:12px;box-shadow:0 0 10px #ffe18a}
+.wheel-colorful .pointer{background:linear-gradient(90deg,#5a20a8,#fff 25%,#ff4f9b 55%,#ffe36c 78%,#6c22c8);filter:drop-shadow(0 0 8px #ff4fa8) drop-shadow(0 5px 5px #000d)}
+.wheel-colorful .pointer:before{background:linear-gradient(90deg,#6b31d2,#fff 35%,#ff65b5 70%,#ffe66d)}
+.wheel-colorful .pointer:after{color:#fff;background:radial-gradient(circle at 30% 25%,#fff,#ffdb59 45%,#e52c91);border-color:#fff;box-shadow:0 0 12px #ff59c7}
+.wheel-balls .pointer{display:none}
+.wheel-option span:last-child{font-weight:800;line-height:1.8;color:#fff0c4}
+.wheel-option.selected span:last-child{color:#ffe28a}
+
+
+#memarzadeTools .setting{min-width:0;background:#0002;border:1px solid #ffffff12;border-radius:13px;padding:12px}
+#memarzadeTools .settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#memarzadeTools .input-row{flex-wrap:wrap}
+#memarzadeTools .input-row>*{min-width:0}
+#memarzadeTools button{margin:3px}
+#memarzadeTools .person-tag{align-items:center}
+@media(max-width:650px){#memarzadeTools .settings-grid{grid-template-columns:1fr}#memarzadeTools .input-row>*{flex:1}}
+
+/* Memarzade visual refresh — cyberpunk glass UI (functionality unchanged) */
+:root{--bg:#070b14;--panel:#0d1524;--panel2:#111f33;--text:#edfaff;--muted:#91a8bf;--accent:#22d3ee;--accent2:#c084fc;--line:#24516a;--shadow:0 18px 55px #000b}
+body{background:radial-gradient(ellipse at 12% 8%,#0e749044,transparent 34%),radial-gradient(ellipse at 88% 22%,#7e22ce30,transparent 35%),linear-gradient(145deg,#050811,#080f1d 55%,#090817);background-attachment:fixed}
+body[data-theme=green]{--bg:#06130f;--panel:#0b211b;--panel2:#103126;--accent:#34f5a5;--accent2:#a7f3d0;--line:#1d7258}
+body[data-theme=red]{--bg:#150810;--panel:#230e1b;--panel2:#321329;--accent:#fb4f9b;--accent2:#ffb4d5;--line:#783052}
+body[data-theme=blue]{--bg:#06101e;--panel:#0b1b30;--panel2:#102844;--accent:#38bdf8;--accent2:#a5b4fc;--line:#245b86}
+.wrap{width:min(1180px,95%)}
+.panel{position:relative;background:linear-gradient(145deg,#101c2deF,#0a1220f2);border:1px solid color-mix(in srgb,var(--accent) 42%,#26364a);border-radius:22px;box-shadow:inset 0 1px 0 #ffffff12,0 14px 45px #0008,0 0 24px color-mix(in srgb,var(--accent) 9%,transparent);backdrop-filter:blur(14px)}
+.panel:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(120deg,#ffffff08,transparent 25%,transparent 75%,color-mix(in srgb,var(--accent2) 7%,transparent));}
+.panel-title{color:var(--accent2);text-shadow:0 0 14px color-mix(in srgb,var(--accent2) 45%,transparent);letter-spacing:.2px}
+.mark{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#06111c;box-shadow:0 0 22px color-mix(in srgb,var(--accent) 45%,transparent),0 0 40px color-mix(in srgb,var(--accent2) 20%,transparent)}
+h1{background:linear-gradient(100deg,#e7fbff,var(--accent),var(--accent2),#fff);background-size:220% auto;background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--accent) 45%,transparent))}
+.btn,.mode-btn,.tiny{background:linear-gradient(145deg,#14243a,#0c1728);border:1px solid color-mix(in srgb,var(--accent) 30%,#29384d);color:var(--text);box-shadow:inset 0 1px 0 #ffffff10,0 5px 15px #0005}
+.primary{background:linear-gradient(110deg,var(--accent),var(--accent2));color:#06111c;border:1px solid #ffffff30;box-shadow:0 0 18px color-mix(in srgb,var(--accent) 28%,transparent),0 7px 22px #0007}
+.mode-switch{background:#070d18;border-color:#24445d;box-shadow:inset 0 0 18px #0008}
+.mode-btn.active{background:linear-gradient(110deg,var(--accent),var(--accent2));color:#06111c;box-shadow:0 0 18px color-mix(in srgb,var(--accent) 30%,transparent)}
+.name-input{background:#070e1a;border-color:#28516a;box-shadow:inset 0 2px 10px #0008}
+.name-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 14%,transparent),0 0 16px color-mix(in srgb,var(--accent) 22%,transparent)}
+.member,.person-tag,.stat{background:linear-gradient(135deg,#12243a,#0b1627);border:1px solid #25445b;box-shadow:inset 0 1px 0 #ffffff0b}
+.stat b,.countline strong{color:var(--accent);text-shadow:0 0 12px color-mix(in srgb,var(--accent) 38%,transparent)}
+.field-label{color:var(--accent2)}
+.machine-panel:before{background:var(--accent2);opacity:.16}
+.machine{box-shadow:inset 0 0 0 3px #dffbff,inset 0 0 0 7px #143c56,0 0 0 3px var(--accent),0 0 26px color-mix(in srgb,var(--accent) 45%,transparent),0 22px 48px #000c}
+.machine:before{border-color:#baf7ff;box-shadow:inset 0 0 18px #0008,0 0 14px color-mix(in srgb,var(--accent) 55%,transparent)}
+.machine-base{background:linear-gradient(90deg,#10283b,var(--accent2),#124b60);border:1px solid #baf7ff;box-shadow:0 0 20px color-mix(in srgb,var(--accent) 30%,transparent),0 12px 20px #0009}
+.pointer{border-top-color:var(--accent2);filter:drop-shadow(0 0 8px var(--accent)) drop-shadow(0 5px 5px #000d)}
+.pointer:after{border-color:var(--accent);box-shadow:0 0 14px var(--accent)}
+.contact-id{border-color:var(--accent);background:linear-gradient(120deg,#0b1727,#19233a);color:#dffaff;box-shadow:0 0 18px color-mix(in srgb,var(--accent) 25%,transparent);text-shadow:0 0 10px var(--accent)}
+@media(prefers-reduced-motion:no-preference){.panel{transition:border-color .25s,transform .25s,box-shadow .25s}.panel:hover{border-color:color-mix(in srgb,var(--accent) 65%,#fff);box-shadow:inset 0 1px 0 #ffffff18,0 18px 48px #0009,0 0 28px color-mix(in srgb,var(--accent) 13%,transparent)}.primary:hover:not(:disabled){filter:brightness(1.12);box-shadow:0 0 24px color-mix(in srgb,var(--accent) 42%,transparent)}}
+
+</style></head>
+<body data-theme="gold">
+<div class="wrap">
+<header><div class="brand"><div class="mark">✦</div><div><div class="brand-kicker">گردونه / چرخونه</div><h1 id="brandName">معمارزاده / Memarzade</h1><small>SMART LOTTERY EXPERIENCE</small></div></div><button class="btn" id="openSettings">⚙ تنظیمات</button></header>
+<div class="mode-switch"><button class="mode-btn active" data-mode="normal" id="normalMode">گردونه عادی</button><button class="mode-btn" data-mode="elimination" id="elimMode">گردونه حذفی</button><button class="mode-btn" id="newWheel">＋ گردونه جدید</button></div>
+<div class="layout">
+<section class="panel machine-panel" id="machinePanel">
+<h2 class="panel-title" id="machineHeading">قرعه‌کشی عادی</h2><p class="hint" id="machineHint">اسم‌ها را وارد کنید تا توپ‌های رنگی با نام خودشان وارد دستگاه شوند.</p>
+<div class="machine-wrap" id="machineWrap"><div class="machine" id="machine"><canvas id="wheelCanvas"></canvas><div class="ball-machine-art" aria-hidden="true"><span class="ball-art-mark">✦</span><b>MEMARZADE</b><small>LUCKY DRAW</small><i>✧　✦　✧</i></div></div><div class="pointer" aria-hidden="true"></div></div><div class="machine-base"></div>
+<div class="input-row"><input id="nameInput" class="name-input" autocomplete="off" placeholder="نام شرکت‌کننده را وارد کنید"><button class="primary" id="addName">ثبت اسم و افزودن توپ</button></div>
+<div id="notice" class="notice"></div><button class="primary spin-btn" id="spinBtn">شروع قرعه‌کشی</button>
+<div class="stats"><div class="stat"><b id="statActive">۰</b><span id="activeLabel">شرکت‌کننده</span></div><div class="stat"><b id="statWinners">۰</b><span id="winnerLabel">برنده</span></div><div class="stat"><b id="statOut">۰</b><span id="outLabel">حذف‌شده</span></div></div>
+</section>
+<aside class="side">
+<section class="panel"><div class="countline"><h3 class="panel-title" id="namesHeading">فهرست اسامی</h3><strong id="memberCount">۰ نفر</strong></div><input id="memberSearch" class="search-box" type="search" placeholder="جست‌وجوی اعضای ثابت..." aria-label="جست‌وجوی اعضای ثابت"><div id="memberList" class="member-list"></div><button class="btn" id="clearMembers" style="margin-top:12px;width:100%">پاک کردن همه اسامی</button></section>
+<section class="panel" id="normalPanel"><h3 class="panel-title" id="normalSettingsHeading">تنظیم گردونه عادی</h3><label class="field-label" for="normalWinnerCount" id="normalTargetLabel">تعداد برنده‌ها</label><div class="countline"><span class="muted" id="normalTargetHelp">چند نفر اول برنده شوند؟</span><strong id="normalWinnerCountLabel">۲ نفر</strong></div><input class="range" type="range" id="normalWinnerCount" min="1" max="20" value="2"></section>
+<section class="panel hidden" id="eliminationPanel"><h3 class="panel-title" id="elimSettingsHeading">تنظیم قرعه‌کشی حذفی</h3><label class="field-label" id="targetLabel" for="winnerCount">تعداد نفرات نهایی</label><div class="countline"><span class="muted" id="targetHelp">تعداد افرادی که در مرحله نهایی باقی می‌مانند</span><strong id="winnerCountLabel">۳ نفر</strong></div><input class="range" type="range" id="winnerCount" min="1" max="20" value="3"><p class="hint" id="finalNotice" style="display:none">از این مرحله به بعد، هر اسمی که بیرون بیاید برنده است.</p></section>
+<section class="panel"><h3 class="panel-title" id="winnersHeading">برندگان</h3><input id="winnerSearch" class="search-box" type="search" placeholder="جست‌وجوی برندگان..." aria-label="جست‌وجوی برندگان"><div id="winnersList" class="simple-list"><p class="muted">هنوز برنده‌ای مشخص نشده.</p></div></section>
+<section class="panel"><h3 class="panel-title" id="eliminatedHeading">بازنده‌ها و حذف‌شده‌ها</h3><input id="eliminatedSearch" class="search-box" type="search" placeholder="جست‌وجوی بازنده‌ها..." aria-label="جست‌وجوی بازنده‌ها"><div id="eliminatedList" class="simple-list"><p class="muted">هنوز کسی حذف نشده است.</p></div></section>
+</aside></div>
+<section class="panel" id="settingsPanel">
+<div class="countline"><h3 class="panel-title" id="settingsHeading">تنظیمات</h3><button class="btn" id="closeSettings">✕ بستن</button></div>
+<div class="settings-grid">
+<div class="setting"><div class="setting-title">آیدی پیوی روبیکا</div><p class="contact-id" dir="ltr">@Memorzade</p></div>
+<div class="setting"><div class="setting-title">مدل گردونه</div><div class="seg"><button type="button" class="wheel-option" data-wheel="colorful"><span class="wheel-preview"></span><span>گردونه عقربه‌ای رنگی</span></button><button type="button" class="wheel-option" data-wheel="classic"><span class="wheel-preview current"></span><span>گردونه فعلی</span></button><button type="button" class="wheel-option" data-wheel="balls"><span class="wheel-preview ball"></span><span>گردونه توپی</span></button></div></div>
+<div class="setting"><div class="setting-title" id="languageTitle">زبان سایت</div><div class="seg"><button id="langFa" class="selected">فارسی</button><button id="langEn">English</button></div></div>
+<div class="setting"><div class="setting-title" id="soundTitle">صدای دستگاه</div><div class="seg"><button id="soundOn" class="selected">روشن</button><button id="soundOff">خاموش</button></div></div>
+<div class="setting"><div class="setting-title" id="soundTypeTitle">نوع صدای گردونه</div><select id="soundType" class="name-input" style="width:100%"><option value="classic">کلاسیک</option><option value="arcade">آرکید</option><option value="laser">لیزری</option><option value="bell">زنگوله</option><option value="digital">دیجیتال</option><option value="bass">بیس</option><option value="retro">رترو</option><option value="sparkle">درخشان</option><option value="drum">درام</option><option value="soft">ملایم</option></select></div>
+<div class="setting"><div class="setting-title" id="duplicateTitle">اجازه ثبت اسم تکراری</div><div class="seg"><button id="duplicateOn" class="selected">فعال</button><button id="duplicateOff">غیرفعال</button></div></div>
+<div class="setting"><div class="setting-title" id="themeTitle">رنگ‌بندی سایت</div><div class="theme-row"><button class="theme-choice selected" data-theme-choice="gold"><i class="swatch" style="background:#e2b64d"></i><span data-fa="طلایی" data-en="Gold">طلایی</span></button><button class="theme-choice" data-theme-choice="green"><i class="swatch" style="background:#55b77c"></i><span data-fa="سبز" data-en="Green">سبز</span></button><button class="theme-choice" data-theme-choice="red"><i class="swatch" style="background:#e35c58"></i><span data-fa="قرمز" data-en="Red">قرمز</span></button><button class="theme-choice" data-theme-choice="blue"><i class="swatch" style="background:#5da9ed"></i><span data-fa="آبی" data-en="Blue">آبی</span></button></div><div style="display:flex;align-items:center;gap:10px;margin-top:10px"><label for="customThemeColor" class="muted">انتخاب هر رنگ دلخواه:</label><input id="customThemeColor" type="color" value="#e2b64d" style="width:54px;height:38px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--panel)"></div></div>
+<div class="setting"><div class="setting-title" id="durationTitle">مدت چرخش</div><div class="countline"><span class="muted" id="durationHelp">مدت زمان هر قرعه‌کشی</span><strong id="durationLabel">۵ ثانیه</strong></div><input class="range" type="range" id="duration" min="3" max="10" value="5"></div>
+<div class="setting"><div class="setting-title" id="winnerStayTitle">اسم برنده بعد از قرعه‌کشی</div><div class="seg"><button id="winnerStay" class="selected">در گردونه بماند</button><button id="winnerRemove">از گردونه حذف شود</button></div><div class="setting-title" id="winnerRepeatTitle" style="margin-top:12px">امکان انتخاب دوباره اسم برنده</div><div class="seg"><button id="winnerRepeatOn">فعال</button><button id="winnerRepeatOff" class="selected">غیرفعال</button></div></div>
+
+<div class="setting"><button class="btn" id="resetSettings">بازنشانی تنظیمات</button></div>
+</div></section>
+
+<section class="panel" id="memarzadeTools" style="margin-top:18px">
+ <h2 class="panel-title">داشبورد و ابزارهای هوشمند</h2>
+ <div class="stats" style="flex-wrap:wrap">
+  <div class="stat"><b id="dashDraws">۰</b><span>تعداد نتایج ثبت‌شده</span></div>
+  <div class="stat"><b id="dashPeople">۰</b><span>شرکت‌کنندگان فعلی</span></div>
+  <div class="stat"><b id="dashWinners">۰</b><span>برندگان ثبت‌شده</span></div>
+  <div class="stat"><b id="dashLists">۰</b><span>لیست‌های ذخیره‌شده</span></div>
+ </div>
+ <div class="settings-grid" style="margin-top:14px">
+  <div class="setting"><div class="setting-title">لیست‌های ذخیره‌شده</div>
+   <div class="input-row"><input class="name-input" id="listName" placeholder="نام لیست"><button class="primary" id="saveList">ذخیره لیست فعلی</button></div>
+   <select class="name-input" id="savedLists" style="width:100%"><option value="">انتخاب لیست ذخیره‌شده</option></select>
+   <div class="input-row"><button class="btn" id="loadList">بارگذاری</button><button class="btn" id="deleteList">حذف لیست</button></div>
+  </div>
+  <div class="setting"><div class="setting-title">ابزارهای تصادفی</div>
+   <div class="input-row"><input class="name-input" id="randomMin" type="number" value="1" placeholder="از"><input class="name-input" id="randomMax" type="number" value="100" placeholder="تا"></div>
+   <button class="btn" id="randomNumber">انتخاب عدد تصادفی</button>
+   <button class="btn" id="randomColor">انتخاب رنگ تصادفی</button>
+   <button class="btn" id="randomOption">انتخاب گزینه تصادفی از اسامی</button>
+   <p class="hint" id="randomResult">نتیجه ابزارها اینجا نمایش داده می‌شود.</p>
+  </div>
+  <div class="setting"><div class="setting-title">تقسیم افراد به گروه‌ها</div>
+   <div class="input-row"><input class="name-input" id="groupCount" type="number" min="2" max="30" value="2" placeholder="تعداد گروه‌ها"><button class="primary" id="makeGroups">تقسیم تصادفی</button></div>
+   <div id="groupResult" class="simple-list"></div><button class="btn" id="copyGroups">کپی گروه‌ها</button>
+  </div>
+  <div class="setting"><div class="setting-title">تاریخچه نتایج</div>
+   <div id="drawHistory" class="simple-list"><p class="muted">هنوز نتیجه‌ای در تاریخچه نیست.</p></div>
+   <div class="input-row"><button class="btn" id="copyHistory">کپی تاریخچه</button><button class="btn" id="clearHistory">پاک کردن تاریخچه</button></div>
+  </div>
+ </div>
+</section>
+
+<footer id="footerText">معمارزاده / Memarzade · قرعه‌کشی ساده و حرفه‌ای</footer>
+</div>
+<div id="toast"></div><div class="alert-overlay" id="alertOverlay" role="alertdialog" aria-modal="true"><div class="alert-card"><div style="font-size:28px">⚠️</div><p id="alertMessage"></p><button class="primary" id="closeAlert">بستن</button></div></div>
+<div class="overlay" id="winnerOverlay" role="dialog" aria-modal="true"><div class="winner-modal"><div class="hint" id="winnerTop">برنده قرعه‌کشی</div><div class="winner-ball" id="winnerBall"></div><h2 id="winnerModalName"></h2><button class="primary" id="closeWinner">بستن</button></div></div>
+<div class="overlay" id="confirmOverlay" role="dialog" aria-modal="true"><div class="winner-modal"><h3 id="confirmTitle">تأیید</h3><p id="confirmText" class="hint"></p><div style="display:flex;gap:9px;margin-top:20px"><button class="btn" id="cancelConfirm" style="flex:1">انصراف</button><button class="primary" id="acceptConfirm" style="flex:1">تأیید</button></div></div></div>
+<div class="welcome-overlay" id="welcomeOverlay" role="dialog" aria-modal="true"><div class="welcome-card"><h2>به سایت گردونه معمارزاده خوش آمدید</h2><p class="welcome-intro">اینجا می‌توانید یک قرعه‌کشی جذاب و منظم برگزار کنید. راهنمای بخش‌های مختلف سایت را در ادامه ببینید.</p><div class="welcome-items"><div class="welcome-item"><b>۱. افزودن شرکت‌کنندگان</b><span>نام افراد را در کادر وارد کنید و دکمه ثبت اسم را بزنید تا به فهرست اضافه شوند.</span></div><div class="welcome-item"><b>۲. گردونه عادی</b><span>تعداد برندگان را مشخص کنید و قرعه‌کشی را شروع کنید.</span></div><div class="welcome-item"><b>۳. گردونه حذفی</b><span>تعداد نفرات مرحله نهایی را تعیین کنید؛ افراد تا رسیدن به آن تعداد حذف می‌شوند و سپس برندگان به ترتیب انتخاب می‌شوند.</span></div><div class="welcome-item"><b>۴. گردونه جدید</b><span>برای شروع یک قرعه‌کشی تازه و پاک‌کردن نتایج قبلی از این گزینه استفاده کنید.</span></div><div class="welcome-item"><b>۵. فهرست اعضای ثابت</b><span>اسامی را مشاهده، جست‌وجو، ویرایش یا حذف کنید.</span></div><div class="welcome-item"><b>۶. برندگان و بازنده‌ها</b><span>نتایج قرعه‌کشی را ببینید و با کادر جست‌وجو اسم دلخواه را پیدا کنید.</span></div><div class="welcome-item"><b>۷. تنظیمات</b><span>زبان، صدا، رنگ‌بندی، مدل گردونه، مدت چرخش و نحوه برخورد با برندگان را تنظیم کنید.</span></div><div class="welcome-item"><b>۸. مدل‌های گردونه</b><span>از بین گردونه رنگی، مدل فعلی و مدل توپی یکی را انتخاب کنید.</span></div></div><div style="text-align:center"><button class="primary" id="welcomeClose">بستن و ورود به سایت</button></div></div></div><div class="welcome-goodbye" id="welcomeGoodbye">امیدواریم از سایت گردونه معمارزاده لذت ببرید؛<br>اوقات خوشی را برایتان آرزو می‌کنیم ❤️</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const colors=['#d8ad42','#171717','#f5f1e8'];
+const vividColors=['#ef5350','#ffca28','#66bb6a','#42a5f5','#ab47bc','#26c6da','#ff7043','#ec407a','#7e57c2'];
+function paletteColor(i){return settings.wheelType==='colorful'?vividColors[i%vividColors.length]:colors[i%colors.length]}
+function recolorAll(){[members,winners,eliminated].forEach(list=>list.forEach((m,i)=>m.color=paletteColor(i)))}
+const defaults={lang:'fa',sound:true,soundType:'classic',theme:'gold',customColor:'#e2b64d',duration:5,winnerStay:true,winnerRepeat:false,duplicate:true,wheelType:'classic'};
+let settings={...defaults},members=[],winners=[],eliminated=[],mode='normal',finalStage=false,busy=false,addingBall=false,confirmAction=null;
+const words={
+fa:{settings:'⚙ تنظیمات',close:'✕ بستن',normal:'گردونه عادی',elim:'گردونه حذفی',newWheel:'＋ گردونه جدید',newWheelQuestion:'گردونه جدید ساخته شود؟ تمام اسامی، برندگان و حذف‌شده‌های قبلی پاک می‌شوند.',modeResetQuestion:'با تغییر حالت گردونه، اسامی و نتایج قبلی پاک می‌شوند. ادامه می‌دهید؟',normalSettings:'تنظیم گردونه عادی',normalTarget:'تعداد برنده‌ها',normalHelp:'چند نفر اول برنده شوند؟',won:'برنده شد',lost:'بازنده شد',normalTitle:'قرعه‌کشی عادی',elimTitle:'قرعه‌کشی حذفی',hint:'اسم‌ها را وارد کنید تا توپ‌های رنگی با نام خودشان وارد دستگاه شوند.',placeholder:'نام شرکت‌کننده را وارد کنید',add:'ثبت اسم و افزودن توپ',spin:'شروع قرعه‌کشی',active:'شرکت‌کننده',winner:'برنده',out:'حذف‌شده',names:'فهرست اسامی',people:'نفر',clear:'پاک کردن همه اسامی',elimSettings:'تنظیم قرعه‌کشی حذفی',target:'تعداد نفرات نهایی',targetHelp:'تعداد افرادی که در مرحله نهایی باقی می‌مانند',final:'از این مرحله به بعد، هر اسمی که بیرون بیاید برنده است.',winners:'برندگان',noWinners:'هنوز برنده‌ای مشخص نشده.',eliminated:'حذف‌شده‌ها',noEliminated:'هنوز کسی حذف نشده است.',settingsTitle:'تنظیمات',language:'زبان سایت',sound:'صدای دستگاه',soundType:'نوع صدای گردونه',duplicate:'اجازه ثبت اسم تکراری',enabled:'فعال',disabled:'غیرفعال',on:'روشن',off:'خاموش',theme:'رنگ‌بندی سایت',gold:'طلایی',green:'سبز',red:'قرمز',blue:'آبی',duration:'مدت چرخش',durationHelp:'مدت زمان هر قرعه‌کشی',seconds:'ثانیه',winnerStay:'وضعیت اسم بعد از برنده شدن',stay:'در گردونه بماند',remove:'از گردونه حذف شود',winnerRepeat:'امکان انتخاب دوباره اسم برنده',duplicate:'اجازه ثبت اسم تکراری',disabled:'غیرفعال',enabled:'فعال',reset:'بازنشانی تنظیمات',footer:'معمارزاده / Memarzade · قرعه‌کشی ساده و حرفه‌ای',empty:'هنوز اسمی ثبت نشده است.',edit:'ویرایش',delete:'حذف',enter:'لطفاً یک اسم وارد کنید.',duplicateMsg:'این اسم قبلاً ثبت شده! برای اینکه بتوانید چند اسم تکراری بنویسید داخل تنظیمات گزینه را فعال کنید.',noPeople:'ابتدا حداقل یک اسم ثبت کنید.',finalStarted:'مرحله نهایی آغاز شد؛ افراد باقی‌مانده برنده هستند.',finalTitle:'از الان به بعد هر اسمی که بیرون بیاید برنده است!',winnerTop:'برنده قرعه‌کشی',closeWinner:'بستن',confirm:'تأیید',cancel:'انصراف',resetQuestion:'تنظیمات به حالت اولیه برگردند؟ اسامی و نتایج پاک نمی‌شوند.',clearQuestion:'تمام شرکت‌کنندگان فعلی از فهرست حذف شوند؟',resetDone:'تنظیمات به حالت اولیه برگشتند.',cleared:'فهرست اسامی پاک شد.',cannotTarget:'تعداد نفرات نهایی نمی‌تواند از تعداد اسامی بیشتر باشد.',finished:'قرعه‌کشی حذفی تمام شد.',noName:'نام نمی‌تواند خالی باشد.',already:'این اسم قبلاً ثبت شده است.',stageWinner:'برنده مرحله نهایی'},
+en:{settings:'⚙ Settings',close:'✕ Close',normal:'Normal draw',elim:'Elimination draw',newWheel:'＋ New wheel',newWheelQuestion:'Start a new wheel? All names, winners and eliminated participants will be cleared.',modeResetQuestion:'Changing the wheel mode clears all names and previous results. Continue?',normalSettings:'Normal draw settings',normalTarget:'Number of winners',normalHelp:'How many first names should win?',won:'Winner',lost:'Lost',normalTitle:'Normal lottery',elimTitle:'Elimination lottery',hint:'Enter names to add colorful balls with their names inside the machine.',placeholder:'Enter participant name',add:'Add name & ball',spin:'Start drawing',active:'Participants',winner:'Winners',out:'Eliminated',names:'Participants',people:'people',clear:'Clear all names',elimSettings:'Elimination settings',target:'Final number of winners',targetHelp:'Number of participants who remain in the final stage',final:'From this point on, every name drawn is a winner.',winners:'Winners',noWinners:'No winners yet.',eliminated:'Eliminated',noEliminated:'No participants eliminated yet.',settingsTitle:'Settings',language:'Website language',sound:'Machine sound',soundType:'Wheel sound type',duplicate:'Allow duplicate names',enabled:'On',disabled:'Off',on:'On',off:'Off',theme:'Website theme',gold:'Gold',green:'Green',red:'Red',blue:'Blue',duration:'Spin duration',durationHelp:'Duration of each draw',seconds:'seconds',winnerStay:'Winning name after the draw',stay:'Keep in the wheel',remove:'Remove from the wheel',winnerRepeat:'Allow winner to be selected again',duplicate:'Allow duplicate names',disabled:'Off',enabled:'On',reset:'Reset settings',footer:'Memarzade · A simple, elegant lottery',empty:'No names added yet.',edit:'Edit',delete:'Delete',enter:'Please enter a name.',duplicateMsg:'This name is already registered. Enable duplicate names in Settings to add it again.',noPeople:'Add at least one name first.',finalStarted:'Final stage started. The remaining participants are winners.',finalTitle:'From now on, every name drawn is a winner!',winnerTop:'Lottery winner',closeWinner:'Close',confirm:'Confirm',cancel:'Cancel',resetQuestion:'Restore default settings? Names and results will not be deleted.',clearQuestion:'Remove all current participants from the list?',resetDone:'Settings restored to defaults.',cleared:'The name list has been cleared.',cannotTarget:'The final number cannot be greater than the number of participants.',finished:'The elimination draw is complete.',noName:'Name cannot be empty.',already:'This name is already registered.',stageWinner:'Final-stage winner'}
+};
+const t=k=>words[settings.lang][k]||k;
+function digits(v){return settings.lang==='fa'?String(v).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]):String(v)}
+function toast(msg){showAlert(msg)}
+ function showAlert(msg){$('alertMessage').textContent=msg;$('alertOverlay').classList.add('show')}
+ function closeAlert(){$('alertOverlay').classList.remove('show')}
+function save(){try{localStorage.setItem('memarzade_v2',JSON.stringify({version:2,settings,members,winners,eliminated,mode,finalStage}))}catch(e){}}
+function load(){try{const x=JSON.parse(localStorage.getItem('memarzade_v2')||'null');if(x){settings={...defaults,...x.settings};members=Array.isArray(x.members)?x.members:[];winners=Array.isArray(x.winners)?x.winners:[];eliminated=Array.isArray(x.eliminated)?x.eliminated:[];mode=x.mode==='elimination'?'elimination':'normal';finalStage=!!x.finalStage;if(x.version!==2&&mode==='elimination'&&finalStage&&members.length){const remaining=new Set(members.map(m=>m.id));winners=winners.filter(w=>!remaining.has(w.id))}}}catch(e){settings={...defaults};members=[];winners=[];eliminated=[];mode='normal';finalStage=false}}
+function applyLanguage(){
+ const en=settings.lang==='en';document.documentElement.lang=settings.lang;document.documentElement.dir=en?'ltr':'rtl';
+ $('openSettings').textContent=t('settings');$('closeSettings').textContent=t('close');
+ $('normalMode').textContent=t('normal');$('elimMode').textContent=t('elim');$('newWheel').textContent=t('newWheel');
+ $('machineHeading').textContent=mode==='normal'?t('normalTitle'):t('elimTitle');$('machineHint').textContent=t('hint');
+ $('nameInput').placeholder=t('placeholder');$('addName').textContent=t('add');$('spinBtn').textContent=t('spin');
+ $('activeLabel').textContent=t('active');$('winnerLabel').textContent=t('winner');$('outLabel').textContent=t('out');
+ $('namesHeading').textContent=t('names');$('clearMembers').textContent=t('clear');$('elimSettingsHeading').textContent=t('elimSettings');$('targetLabel').textContent=t('target');$('targetHelp').textContent=t('targetHelp');
+ $('winnersHeading').textContent=t('winners');$('eliminatedHeading').textContent=t('eliminated');$('settingsHeading').textContent=t('settingsTitle');
+ $('languageTitle').textContent=t('language');$('soundTitle').textContent=t('sound');$('soundTypeTitle').textContent=t('soundType');$('duplicateTitle').textContent=t('duplicate');$('duplicateOn').textContent=t('enabled');$('duplicateOff').textContent=t('disabled');$('themeTitle').textContent=t('theme');$('durationTitle').textContent=t('duration');$('durationHelp').textContent=t('durationHelp');$('winnerStayTitle').textContent=t('winnerStay');$('winnerRepeatTitle').textContent=t('winnerRepeat');$('winnerRepeatOn').textContent=t('enabled');$('winnerRepeatOff').textContent=t('disabled');$('resetSettings').textContent=t('reset');
+ $('langFa').textContent='فارسی';$('langEn').textContent='English';$('soundOn').textContent=t('on');$('soundOff').textContent=t('off');$('winnerStay').textContent=t('stay');$('winnerRemove').textContent=t('remove');
+ const soundNames=en?['Classic','Arcade','Laser','Bell','Digital','Bass','Retro','Sparkle','Drum','Soft']:['کلاسیک','آرکید','لیزری','زنگوله','دیجیتال','بیس','رترو','درخشان','درام','ملایم'];$('soundType').querySelectorAll('option').forEach((o,i)=>o.textContent=soundNames[i]||o.textContent);
+ document.querySelectorAll('[data-theme-choice] span').forEach(s=>s.textContent=t(s.dataset[en?'en':'fa']));
+ $('footerText').textContent=t('footer');$('winnerTop').textContent=t('winnerTop');$('closeWinner').textContent=t('closeWinner');
+ $('cancelConfirm').textContent=t('cancel');$('acceptConfirm').textContent=t('confirm');
+ $('finalNotice').textContent=t('final');$('normalSettingsHeading').textContent=t('normalSettings');$('normalTargetLabel').textContent=t('normalTarget');$('normalTargetHelp').textContent=t('normalHelp');$('normalWinnerCountLabel').textContent=digits($('normalWinnerCount').value)+' '+t('people');$('winnerCountLabel').textContent=digits($('winnerCount').value)+' '+t('people');
+ $('durationLabel').textContent=digits(settings.duration)+' '+t('seconds');
+}
+function applySettingsUI(){
+ document.body.dataset.theme=settings.theme==='custom'?'gold':settings.theme;document.getElementById('machineWrap').classList.toggle('wheel-colorful',settings.wheelType==='colorful');document.getElementById('machineWrap').classList.toggle('wheel-balls',settings.wheelType==='balls');document.querySelectorAll('[data-wheel]').forEach(b=>b.classList.toggle('selected',b.dataset.wheel===(settings.wheelType||'classic')));if(settings.theme==='custom'){document.body.style.setProperty('--accent',settings.customColor||'#e2b64d');document.body.style.setProperty('--accent2',settings.customColor||'#e2b64d');$('customThemeColor').value=settings.customColor||'#e2b64d'}else{document.body.style.removeProperty('--accent');document.body.style.removeProperty('--accent2');$('customThemeColor').value='#e2b64d'}
+ $('langFa').classList.toggle('selected',settings.lang==='fa');$('langEn').classList.toggle('selected',settings.lang==='en');
+ $('soundOn').classList.toggle('selected',settings.sound);$('soundOff').classList.toggle('selected',!settings.sound);
+ $('soundType').value=settings.soundType||'classic';$('duplicateOn').classList.toggle('selected',settings.duplicate!==false);$('duplicateOff').classList.toggle('selected',settings.duplicate===false);
+ $('winnerStay').classList.toggle('selected',settings.winnerStay);$('winnerRemove').classList.toggle('selected',!settings.winnerStay);$('winnerRepeatOn').classList.toggle('selected',settings.winnerRepeat===true);$('winnerRepeatOff').classList.toggle('selected',settings.winnerRepeat!==true);
+ document.querySelectorAll('[data-theme-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.themeChoice===settings.theme));
+ $('duration').value=settings.duration;
+}
+function setLang(v){settings.lang=v;applyLanguage();render();save()}
+function getEligibleMembers(){if(mode==='elimination'&&finalStage)return members.filter(m=>!winners.some(w=>w.id===m.id));if(mode==='normal'&&settings.winnerRepeat!==true)return members.filter(m=>!winners.some(w=>w.id===m.id));return members}
+function syncModeUI(){$('normalMode').classList.toggle('active',mode==='normal');$('elimMode').classList.toggle('active',mode==='elimination');$('eliminationPanel').classList.toggle('hidden',mode!=='elimination');$('normalPanel').classList.toggle('hidden',mode!=='normal');$('machineHeading').textContent=mode==='normal'?t('normalTitle'):t('elimTitle');updateSpinButton()}
+function updateSpinButton(){const finishedNormal=mode==='normal'&&winners.length>=+$('normalWinnerCount').value;const finishedElimination=mode==='elimination'&&finalStage&&winners.length>=+$('winnerCount').value;$('spinBtn').disabled=busy||addingBall||finishedNormal||finishedElimination}
+function setMode(v){if(busy||addingBall)return;const apply=()=>{members=[];winners=[];eliminated=[];finalStage=false;wheelRotation=0;$('machine').style.transition='transform .35s ease';$('machine').style.transform='rotate(0deg)';mode=v;$('machineWrap').classList.remove('closed','mixing','hatch-open');syncModeUI();applyLanguage();render();save()};if(v===mode){syncModeUI();return}confirmBox(t('modeResetQuestion'),apply)}
+function newWheel(){if(busy||addingBall)return;confirmBox(t('newWheelQuestion'),()=>{members=[];winners=[];eliminated=[];finalStage=false;wheelRotation=0;$('machine').style.transition='transform .35s ease';$('machine').style.transform='rotate(0deg)';$('machineWrap').classList.remove('closed','mixing','hatch-open');$('spinBtn').disabled=false;$('machineHint').textContent=t('hint');render();save();$('nameInput').value='';})}
+function addOne(raw){
+ const name=raw.trim();if(!name){toast(t('enter'));return}if(busy||addingBall)return;
+ if(settings.duplicate===false){const key=name.toLocaleLowerCase();const exists=[...members,...winners,...eliminated].some(item=>String(item.name).trim().toLocaleLowerCase()===key);if(exists){toast(settings.lang==='fa'?'این اسم تکراری است؛ از تنظیمات اجازه ثبت اسم تکراری را فعال کنید.':'This name already exists. Enable duplicate names in Settings to add it again.');return}}
+ addingBall=true;$('addName').disabled=true;const color=paletteColor(members.length+winners.length+eliminated.length);
+ const added={id:Date.now()+Math.random(),name,color};members.push(added);$('nameInput').value='';render();save();
+ if(settings.wheelType==='balls'){const ball=document.createElement('div');ball.className='drop-ball';ball.textContent='✦';ball.style.background=`radial-gradient(circle at 28% 22%,#fff,${color} 35%,${color} 70%,#0009)`;$('machineWrap').append(ball);setTimeout(()=>ball.remove(),800)}
+ addingBall=false;$('addName').disabled=false;updateSpinButton()
+}
+function showNotice(msg){showAlert(msg)}
+function confirmBox(message,action){$('confirmTitle').textContent=t('confirm');$('confirmText').textContent=message;confirmAction=action;$('confirmOverlay').classList.add('show')}
+function render(){
+ $('memberCount').textContent=digits(members.length)+' '+t('people');$('statActive').textContent=digits(members.length);$('statWinners').textContent=digits(winners.length);$('statOut').textContent=digits(eliminated.length);
+ $('memberList').innerHTML='';if(!members.length){const p=document.createElement('p');p.className='muted';p.textContent=t('empty');$('memberList').append(p)}
+ members.filter(m=>String(m.name).toLocaleLowerCase().startsWith(($('memberSearch')?.value||'').trim().toLocaleLowerCase())).forEach(m=>{const row=document.createElement('div');row.className='member';const dot=document.createElement('i');dot.className='dot';dot.style.background=colors[members.indexOf(m)%colors.length];const n=document.createElement('span');n.className='member-name';n.textContent=m.name;const edit=document.createElement('button');edit.className='tiny';edit.textContent=t('edit');edit.onclick=()=>{const val=prompt(settings.lang==='fa'?'نام جدید را وارد کنید:':'Enter the new name:',m.name);if(val===null)return;if(!val.trim()){toast(t('noName'));return}const nextName=val.trim();if(settings.duplicate===false&&[...members,...winners,...eliminated].some(item=>item.id!==m.id&&String(item.name).trim().toLocaleLowerCase()===nextName.toLocaleLowerCase())){toast(t('already'));return}m.name=nextName;render();save()};const del=document.createElement('button');del.className='tiny delete';del.textContent=t('delete');del.onclick=()=>confirmBox(settings.lang==='fa'?'این اسم حذف شود؟':'Remove this participant?',()=>{members=members.filter(x=>x.id!==m.id);render();save()});row.append(dot,n,edit,del);$('memberList').append(row)});
+ $('winnersList').innerHTML='';if(!winners.length){const p=document.createElement('p');p.className='muted';p.textContent=t('noWinners');$('winnersList').append(p)}
+ winners.map((w,i)=>({w,i})).filter(x=>String(x.w.name).toLocaleLowerCase().startsWith(($('winnerSearch')?.value||'').trim().toLocaleLowerCase())).forEach(({w,i})=>{const d=document.createElement('div');d.className='person-tag';const a=document.createElement('span');a.textContent='🏆 '+digits(i+1);const b=document.createElement('b');b.textContent=w.name;const status=document.createElement('span');status.textContent=t('won');status.style.color='#65d68b';d.append(a,b,status);$('winnersList').append(d)});
+ $('eliminatedList').innerHTML='';if(!eliminated.length){const p=document.createElement('p');p.className='muted';p.textContent=t('noEliminated');$('eliminatedList').append(p)}
+ eliminated.slice().reverse().filter(w=>String(w.name).toLocaleLowerCase().startsWith(($('eliminatedSearch')?.value||'').trim().toLocaleLowerCase())).forEach(w=>{const d=document.createElement('div');d.className='person-tag';const a=document.createElement('span');a.textContent=w.name;const b=document.createElement('span');b.textContent=mode==='normal'?t('lost'):(settings.lang==='fa'?'حذف شد':'Eliminated');b.style.color='var(--muted)';d.append(a,b);$('eliminatedList').append(d)});
+ $('finalNotice').style.display=finalStage&&mode==='elimination'?'block':'none';drawWheel();updateSpinButton();
+}
+function drawWinner(w, isEliminated=false, finalRank=0, finalTotal=0){$('winnerTop').textContent=isEliminated?(settings.lang==='fa'?'حذف‌شده در قرعه‌کشی':'Eliminated in the draw'):finalRank?(settings.lang==='fa'?`تبریک! شما نفر ${digits(finalRank)} از ${digits(finalTotal)} نفر هستید`:`Congratulations! You are winner #${finalRank} of ${finalTotal}`):(settings.lang==='fa'?'برنده قرعه‌کشی':'Lottery winner');$('winnerBall').textContent=w.name;const winnerColor=settings.wheelType==='colorful'?(w.color&&vividColors.includes(w.color)?w.color:vividColors[winners.length%vividColors.length]):(w.color||'#d8ad42');$('winnerBall').style.background=`radial-gradient(circle at 28% 22%,#fff9,${winnerColor} 35%,${winnerColor} 70%,#0009)`;$('winnerModalName').textContent=w.name;$('winnerModalName').style.color=winnerColor;$('winnerModalName').style.textShadow='0 0 16px '+winnerColor+'88';$('winnerOverlay').classList.add('show');tone(isEliminated?260:780,.28)}
+function tone(freq=480,dur=.08){
+ if(!settings.sound)return;
+ const presets={classic:{wave:'sine',mult:1,volume:.035},arcade:{wave:'square',mult:1.35,volume:.018},laser:{wave:'sawtooth',mult:2.1,volume:.018},bell:{wave:'sine',mult:2.4,volume:.03},digital:{wave:'square',mult:.72,volume:.016},bass:{wave:'triangle',mult:.48,volume:.055},retro:{wave:'triangle',mult:1.25,volume:.03},sparkle:{wave:'sine',mult:3,volume:.022},drum:{wave:'triangle',mult:.38,volume:.06},soft:{wave:'sine',mult:.82,volume:.018}};
+ try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),preset=presets[settings.soundType]||presets.classic,o=c.createOscillator(),g=c.createGain();o.type=preset.wave;o.frequency.setValueAtTime(Math.max(55,freq*preset.mult),c.currentTime);if(settings.soundType==='laser'||settings.soundType==='digital')o.frequency.exponentialRampToValueAtTime(Math.max(55,freq*preset.mult*.42),c.currentTime+dur);if(settings.soundType==='bell'||settings.soundType==='sparkle')o.frequency.exponentialRampToValueAtTime(Math.max(55,freq*preset.mult*1.6),c.currentTime+dur*.55);g.gain.setValueAtTime(preset.volume,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+dur);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+dur);setTimeout(()=>c.close(),dur*1000+100)}catch(e){}
+}
+function spin(){
+ if(busy||addingBall)return;if(!members.length){toast(t('noPeople'));return}
+ if(mode==='normal'&&members.length<+$('normalWinnerCount').value){toast(settings.lang==='fa'?'تعداد برنده‌ها نمی‌تواند از تعداد شرکت‌کنندگان بیشتر باشد.':'Winner count cannot exceed participant count.');return}
+ if(mode==='elimination'&&!finalStage){const target=+$('winnerCount').value;if(members.length<target){toast(t('cannotTarget'));return}if(members.length===target){finalStage=true;render();save();toast(t('finalStarted'));return}}
+ const eligible=getEligibleMembers();
+ if(!eligible.length){toast(t('noPeople'));return}
+ busy=true;$('spinBtn').disabled=true;
+ const selected=eligible[Math.floor(Math.random()*eligible.length)];
+ const idx=members.findIndex(m=>m.id===selected.id),slice=360/members.length;
+ const current=((wheelRotation%360)+360)%360;
+ // Pick a fresh, uniformly random point anywhere inside the selected slice.
+ // This allows the pointer to stop at the center, near either neighbor, or
+ // anywhere in between, while the displayed result remains mathematically true.
+ const randomPosition=Math.random();
+ const targetMod=((360-(idx+randomPosition)*slice)%360+360)%360;
+ const direction=Math.random()<.5?1:-1;
+ const extraTurns=5+Math.floor(Math.random()*5);
+ const travel=direction===1
+   ? (targetMod-current+360)%360 + extraTurns*360
+   : -((current-targetMod+360)%360 + extraTurns*360);
+ wheelRotation+=travel;
+ const dur=settings.duration*1000;$('machine').style.transition=`transform ${dur}ms cubic-bezier(.10,.72,.12,1)`;$('machine').style.transform=`rotate(${wheelRotation}deg)`;
+ tone(300,.08);if(settings.wheelType==='balls'){$('machineWrap').classList.add('mixing','closed')}
+ const eliminatedThisTurn=mode==='elimination'&&!finalStage;
+ let finalRank=0,finalTotal=0;
+ setTimeout(()=>{
+  if(mode==='normal'){if(!settings.winnerStay)members=members.filter(m=>m.id!==selected.id);winners.push(selected);const target=+$('normalWinnerCount').value;if(winners.length>=target){eliminated.push(...members.filter(m=>!winners.some(w=>w.id===m.id)));members=settings.winnerStay?members.filter(m=>winners.some(w=>w.id===m.id)):[];toast(settings.lang==='fa'?'انتخاب برنده‌ها تمام شد؛ بقیه بازنده شدند.':'Winners selected; all remaining participants lost.')}}
+  else if(!finalStage){members=members.filter(m=>m.id!==selected.id);eliminated.push(selected);const target=+$('winnerCount').value;if(members.length===target){finalStage=true;toast(t('finalStarted'))}}
+  else{if(!settings.winnerStay)members=members.filter(m=>m.id!==selected.id);winners.push(selected);finalRank=winners.length;finalTotal=+$('winnerCount').value}
+  if(settings.wheelType==='balls'){$('machineWrap').classList.remove('mixing','closed');$('machineWrap').classList.add('hatch-open');const rb=document.createElement('div');rb.className='release-ball';rb.textContent='✦';rb.style.background=`radial-gradient(circle at 28% 22%,#fff9,${selected.color} 35%,${selected.color} 70%,#0009)`;$('machineWrap').append(rb);setTimeout(()=>{rb.remove();$('machineWrap').classList.remove('hatch-open')},850)}render();save();busy=false;updateSpinButton();drawWinner(selected,eliminatedThisTurn,finalRank,finalTotal);if(mode==='elimination'&&finalStage&&winners.length>=+$('winnerCount').value){setTimeout(()=>toast(settings.lang==='fa'?'قرعه‌کشی حذفی به پایان رسید؛ همه رتبه‌ها مشخص شدند.':'Elimination draw completed; all ranks are decided.'),350)}
+ },dur);
+}
+['memberSearch','winnerSearch','eliminatedSearch'].forEach(id=>$(id).addEventListener('input',render));document.querySelectorAll('[data-wheel]').forEach(b=>b.onclick=()=>{settings.wheelType=b.dataset.wheel;recolorAll();applySettingsUI();drawWheel();save()});$('welcomeClose').onclick=()=>{$('welcomeOverlay').classList.remove('show');$('welcomeGoodbye').classList.add('show');setTimeout(()=>$('welcomeGoodbye').classList.remove('show'),2000)};if(!sessionStorage.getItem('memarzade_welcome_seen')){$('welcomeOverlay').classList.add('show');sessionStorage.setItem('memarzade_welcome_seen','1')}
+$('addName').onclick=()=>addOne($('nameInput').value);$('nameInput').addEventListener('keydown',e=>{if(e.key==='Enter')addOne($('nameInput').value)});
+$('spinBtn').onclick=spin;$('closeWinner').onclick=()=>$('winnerOverlay').classList.remove('show');
+ $('closeAlert').onclick=closeAlert;$('alertOverlay').addEventListener('click',e=>{if(e.target===$('alertOverlay'))closeAlert()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAlert();$('winnerOverlay').classList.remove('show');$('confirmOverlay').classList.remove('show')}});
+$('normalMode').onclick=()=>setMode('normal');$('elimMode').onclick=()=>setMode('elimination');$('newWheel').onclick=newWheel;
+$('openSettings').onclick=()=>{$('settingsPanel').style.display='block';$('settingsPanel').scrollIntoView({behavior:'smooth',block:'start'})};$('closeSettings').onclick=()=>$('settingsPanel').style.display='none';
+$('langFa').onclick=()=>{setLang('fa');applySettingsUI()};$('langEn').onclick=()=>{setLang('en');applySettingsUI()};
+$('soundOn').onclick=()=>{settings.sound=true;applySettingsUI();save()};$('soundOff').onclick=()=>{settings.sound=false;applySettingsUI();save()};
+$('soundType').onchange=e=>{settings.soundType=e.target.value;save();tone(520,.16)};
+$('duplicateOn').onclick=()=>{settings.duplicate=true;applySettingsUI();save()};$('duplicateOff').onclick=()=>{settings.duplicate=false;applySettingsUI();save()};
+document.querySelectorAll('[data-theme-choice]').forEach(b=>b.onclick=()=>{settings.theme=b.dataset.themeChoice;document.body.style.removeProperty('--accent');document.body.style.removeProperty('--accent2');applySettingsUI();save()});
+$('customThemeColor').oninput=e=>{const c=e.target.value;settings.theme='custom';settings.customColor=c;document.body.dataset.theme='gold';document.body.style.setProperty('--accent',c);document.body.style.setProperty('--accent2',c);document.querySelectorAll('[data-theme-choice]').forEach(b=>b.classList.remove('selected'));save()};
+$('duration').oninput=e=>{settings.duration=+e.target.value;applyLanguage();save()};
+$('winnerStay').onclick=()=>{settings.winnerStay=true;applySettingsUI();updateSpinButton();save()};$('winnerRemove').onclick=()=>{settings.winnerStay=false;applySettingsUI();updateSpinButton();save()};$('winnerRepeatOn').onclick=()=>{settings.winnerRepeat=true;applySettingsUI();updateSpinButton();save()};$('winnerRepeatOff').onclick=()=>{settings.winnerRepeat=false;applySettingsUI();updateSpinButton();save()};
+$('winnerCount').oninput=()=>{$('winnerCountLabel').textContent=digits($('winnerCount').value)+' '+t('people');save()};$('normalWinnerCount').oninput=()=>{$('normalWinnerCountLabel').textContent=digits($('normalWinnerCount').value)+' '+t('people');save()};
+$('clearMembers').onclick=()=>confirmBox(t('clearQuestion'),()=>{members=[];wheelRotation=0;$('machine').style.transition='transform .35s ease';$('machine').style.transform='rotate(0deg)';render();save();toast(t('cleared'))});
+$('resetSettings').onclick=()=>confirmBox(t('resetQuestion'),()=>{settings={...defaults};applySettingsUI();applyLanguage();save();toast(t('resetDone'))});
+$('cancelConfirm').onclick=()=>$('confirmOverlay').classList.remove('show');$('acceptConfirm').onclick=()=>{const a=confirmAction;confirmAction=null;$('confirmOverlay').classList.remove('show');if(a)a()};
+let wheelRotation=0;
+ const wheelCanvas=$('wheelCanvas'),wctx=wheelCanvas.getContext('2d');
+ function drawWheel(){
+  const size=900; if(wheelCanvas.width!==size){wheelCanvas.width=size;wheelCanvas.height=size;}
+  const c=size/2,r=size/2-18;wctx.clearRect(0,0,size,size);
+  if(settings.wheelType==='balls'){wctx.beginPath();wctx.arc(c,c,r,0,Math.PI*2);wctx.fillStyle='#202830';wctx.fill();wctx.save();wctx.beginPath();wctx.arc(c,c,r-8,0,Math.PI*2);wctx.clip();const ballColors=['#ef5350','#ffca28','#66bb6a','#42a5f5','#ab47bc','#26c6da','#ff7043'];members.forEach((m,i)=>{const angle=i*2.399963,rad=members.length<5?r*.28:r*(.25+((i*37)%45)/100);const x=c+Math.cos(angle)*rad,y=c+Math.sin(angle)*rad,br=Math.max(24,Math.min(58,145/Math.sqrt(members.length)));const g=wctx.createRadialGradient(x-br*.35,y-br*.4,3,x,y,br);g.addColorStop(0,'#ffffff');g.addColorStop(.25,ballColors[i%ballColors.length]);g.addColorStop(1,'#111827');wctx.beginPath();wctx.arc(x,y,br,0,Math.PI*2);wctx.fillStyle=g;wctx.fill();wctx.strokeStyle='#ffffff99';wctx.lineWidth=5;wctx.stroke()});wctx.restore();wctx.beginPath();wctx.arc(c,c,r,0,Math.PI*2);wctx.strokeStyle='#aeb8c2';wctx.lineWidth=20;wctx.stroke();return}
+  if(!members.length){
+   wctx.beginPath();wctx.arc(c,c,r,0,Math.PI*2);wctx.fillStyle='#171717';wctx.fill();
+   wctx.strokeStyle='#d8ad42';wctx.lineWidth=18;wctx.stroke();
+   wctx.fillStyle='#f5f1e8';wctx.font='bold 31px Tahoma';wctx.textAlign='center';wctx.textBaseline='middle';wctx.fillText(settings.lang==='fa'?'اسم‌ها را وارد کنید':'Add names',c,c);return;
+  }
+  const palette=settings.wheelType==='colorful'?['#ef5350','#ffca28','#66bb6a','#42a5f5','#ab47bc','#26c6da','#ff7043']:['#d8ad42','#171717','#f5f1e8'];
+  const slice=Math.PI*2/members.length;
+  members.forEach((m,i)=>{
+   const a=-Math.PI/2+i*slice,b=a+slice,base=palette[i%palette.length];
+   wctx.beginPath();wctx.moveTo(c,c);wctx.arc(c,c,r,a,b);wctx.closePath();
+   const grad=wctx.createRadialGradient(c-Math.cos(a+slice/2)*90,c-Math.sin(a+slice/2)*90,20,c,c,r);
+   if(settings.wheelType==='colorful'){grad.addColorStop(0,'#ffffff88');grad.addColorStop(.45,base);grad.addColorStop(1,'#111827');}
+   else if(base==='#d8ad42'){grad.addColorStop(0,'#ffe9a0');grad.addColorStop(.55,'#d8ad42');grad.addColorStop(1,'#8e641b');}
+   else if(base==='#171717'){grad.addColorStop(0,'#414141');grad.addColorStop(.55,'#171717');grad.addColorStop(1,'#050505');}
+   else{grad.addColorStop(0,'#ffffff');grad.addColorStop(.6,'#f5f1e8');grad.addColorStop(1,'#c9c2b3');}
+   wctx.fillStyle=grad;wctx.fill();wctx.strokeStyle=settings.wheelType==='colorful'?'#ffffffcc':'#d8ad42';wctx.lineWidth=settings.wheelType==='colorful'?5:4;wctx.stroke();
+   wctx.save();wctx.translate(c,c);wctx.rotate(a+slice/2);wctx.textAlign='right';wctx.textBaseline='middle';
+   wctx.fillStyle=settings.wheelType==='colorful'?'#ffffff':(base==='#171717'?'#f5d77b':'#17130b');wctx.shadowColor=settings.wheelType==='colorful'?(m.color||'#26c6da'):(base==='#171717'?'#000':'#fff');wctx.shadowBlur=settings.wheelType==='colorful'?13:(base==='#171717'?2:0);
+   let fs=Math.max(10,Math.min(25,245/Math.sqrt(members.length)));wctx.font=`900 ${fs}px Tahoma,Arial`;
+   let label=m.name;while(label.length>2&&wctx.measureText(label).width>r*.70)label=label.slice(0,-1);if(label!==m.name)label+='…';
+   wctx.fillText(label,r*.82,0);wctx.restore();
+  });
+  wctx.beginPath();wctx.arc(c,c,r,0,Math.PI*2);wctx.strokeStyle=settings.wheelType==='colorful'?'#ffdc54':'#f6dc8d';wctx.lineWidth=17;wctx.stroke();
+  wctx.beginPath();wctx.arc(c,c,r-14,0,Math.PI*2);wctx.strokeStyle=settings.wheelType==='colorful'?'#32d5e5':'#6d4b13';wctx.lineWidth=4;wctx.stroke();
+ }
+
+load();applySettingsUI();applyLanguage();syncModeUI();render();drawWheel();
+})();
+</script>
+<script>
+(()=> {
+ const $=id=>document.getElementById(id);
+ const key='memarzade_extra_v1';
+ let history=[], lists={}, groupsText='';
+ try{const x=JSON.parse(localStorage.getItem(key)||'{}');history=Array.isArray(x.history)?x.history:[];lists=x.lists&&typeof x.lists==='object'?x.lists:{};}catch(e){}
+ const fa=n=>Number(n).toLocaleString('fa-IR');
+ const state=()=>{try{return JSON.parse(localStorage.getItem('memarzade_v2')||'{}')}catch(e){return {}}};
+ const persist=()=>{try{localStorage.setItem(key,JSON.stringify({history,lists}))}catch(e){alert('فضای ذخیره‌سازی مرورگر در دسترس نیست.')}};
+ const copy=async s=>{try{await navigator.clipboard.writeText(s);alert('متن کپی شد.')}catch(e){const t=document.createElement('textarea');t.value=s;document.body.append(t);t.select();document.execCommand('copy');t.remove();alert('متن کپی شد.')}};
+ function refresh(){
+  const s=state(), members=s.members||[], winners=s.winners||[];
+  $('dashDraws').textContent=fa(history.length);$('dashPeople').textContent=fa(members.length);$('dashWinners').textContent=fa(history.length);$('dashLists').textContent=fa(Object.keys(lists).length);
+  $('savedLists').innerHTML='<option value="">انتخاب لیست ذخیره‌شده</option>'+Object.keys(lists).map(n=>'<option>'+n.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</option>').join('');
+  $('drawHistory').innerHTML=history.length?history.slice().reverse().map((h,i)=>`<div class="person-tag"><span>${i+1}. ${h.name} <small class="muted">· ${h.count} شرکت‌کننده · ${h.date}</small></span></div>`).join(''):'<p class="muted">هنوز نتیجه‌ای در تاریخچه نیست.</p>';
+ }
+ function recordWinner(){
+  const name=$('winnerModalName')?.textContent?.trim();
+  if(!name)return;
+  const last=history[history.length-1];
+  if(last&&last.name===name&&Date.now()-last.ts<1800)return;
+  const s=state(), count=(s.members||[]).length+(s.winners||[]).length+(s.eliminated||[]).length;
+  history.push({name,count,ts:Date.now(),date:new Date().toLocaleString('fa-IR')});
+  if(history.length>300)history=history.slice(-300);
+  persist();refresh();
+ }
+ const observer=new MutationObserver(()=>{if($('winnerOverlay')?.classList.contains('show'))recordWinner()});
+ observer.observe($('winnerOverlay'),{attributes:true,attributeFilter:['class']});
+ $('saveList').onclick=()=>{const name=$('listName').value.trim();const s=state();if(!name)return alert('نامی برای لیست بنویسید.');lists[name]=(s.members||[]).map(m=>({...m}));persist();refresh();alert('لیست ذخیره شد.')};
+ $('loadList').onclick=()=>{const n=$('savedLists').value;if(!n||!lists[n])return alert('یک لیست انتخاب کنید.');const s=state();s.members=lists[n].map(m=>({...m}));localStorage.setItem('memarzade_v2',JSON.stringify(s));location.reload()};
+ $('deleteList').onclick=()=>{const n=$('savedLists').value;if(!n)return; if(confirm('این لیست حذف شود؟')){delete lists[n];persist();refresh()}};
+ $('randomNumber').onclick=()=>{let a=+$('randomMin').value,b=+$('randomMax').value;if(!Number.isFinite(a)||!Number.isFinite(b)||a>b)return alert('بازه عددی را درست وارد کنید.');$('randomResult').textContent='عدد تصادفی: '+fa(Math.floor(Math.random()*(b-a+1))+a)};
+ $('randomColor').onclick=()=>{const c='#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0');$('randomResult').innerHTML='رنگ تصادفی: <b style="color:'+c+'">'+c+'</b>';};
+ $('randomOption').onclick=()=>{const a=state().members||[];if(!a.length)return alert('ابتدا اسامی را اضافه کنید.');$('randomResult').textContent='گزینه انتخاب‌شده: '+a[Math.floor(Math.random()*a.length)].name};
+ $('makeGroups').onclick=()=>{const a=(state().members||[]).map(m=>m.name);let n=+$('groupCount').value;if(a.length<2||n<2||n>30)return alert('حداقل دو شرکت‌کننده و بین ۲ تا ۳۰ گروه لازم است.');for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}const g=Array.from({length:n},()=>[]);a.forEach((v,i)=>g[i%n].push(v));groupsText=g.map((x,i)=>`گروه ${i+1}: ${x.join('، ')}`).join('\\n');$('groupResult').innerHTML=g.map((x,i)=>`<div class="person-tag"><b>گروه ${fa(i+1)}</b><span>${x.join('، ')||'—'}</span></div>`).join('')};
+ $('copyGroups').onclick=()=>groupsText?copy(groupsText):alert('ابتدا گروه‌بندی را انجام دهید.');
+ $('copyHistory').onclick=()=>copy(history.map((h,i)=>`${i+1}. ${h.name} | ${h.count} نفر | ${h.date}`).join('\\n')||'تاریخچه خالی است.');
+ $('clearHistory').onclick=()=>{if(confirm('تمام تاریخچه پاک شود؟')){history=[];persist();refresh()}};
+ refresh();setInterval(refresh,1800);
+})();
+</script>
+<script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));}</script></body></html>
